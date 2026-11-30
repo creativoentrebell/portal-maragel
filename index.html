@@ -1654,13 +1654,16 @@
     .cw-famlbl { font-size: 14px; letter-spacing: 1.8px; fill: #585856; font-family: 'Instrument Sans', system-ui, sans-serif; }
     .cw-sheet-x { display: none; }
     /* Al abrir el laboratorio los círculos giran un poco y se asientan */
-    .cw-spin { transform-box: view-box; transform-origin: 50% 50%; }
-    .cw-overlay.open .cw-slot .cw-spin { animation: cwSpin 2.4s cubic-bezier(.16,1,.3,1) both; }
-    .cw-overlay.open .cw-slot[data-i="1"] .cw-spin { animation-name: cwSpinR; }
-    @keyframes cwSpin  { from { transform: rotate(-70deg); } to { transform: rotate(0deg); } }
-    @keyframes cwSpinR { from { transform: rotate(70deg); }  to { transform: rotate(0deg); } }
+    .cw-slot .cw-center { position: absolute; inset: 0; pointer-events: none; }
+    .cw-slot .cw-rot { transform-origin: 50% 50%; will-change: transform; }
+    /* Arranca girado y en pausa; al pintarse el círculo (clase .spin) gira despacio hasta su lugar */
+    .cw-overlay.open .cw-slot .cw-rot { animation: cwSpin 3s cubic-bezier(.3,.05,.2,1) both; animation-play-state: paused; }
+    .cw-overlay.open .cw-slot[data-i="1"] .cw-rot { animation-name: cwSpinR; }
+    .cw-overlay.open.spin .cw-slot .cw-rot { animation-play-state: running; }
+    @keyframes cwSpin  { from { transform: rotate(-110deg); } to { transform: rotate(0deg); } }
+    @keyframes cwSpinR { from { transform: rotate(110deg); }  to { transform: rotate(0deg); } }
     @media (prefers-reduced-motion: reduce) { .cw-overlay.open { animation: none; } .cw-panel { transition-duration: .01s !important; }
-      .cw-overlay.open .cw-slot .cw-spin, .cw-info.pop .cw-name, .cw-info.pop .cw-tone { animation: none; } }
+      .cw-overlay.open .cw-slot .cw-rot, .cw-info.pop .cw-name, .cw-info.pop .cw-tone { animation: none; } }
     @media (max-width: 960px) {
       .cw-track { --off: 64%; width: 86%; }
       .cw-seg { margin: 4px 0 0; }
@@ -2932,7 +2935,7 @@ function loadPref() { try { return JSON.parse(localStorage.getItem(PREF_KEY)); }
 function savePref() { try { localStorage.setItem(PREF_KEY, JSON.stringify({ modo: currentMode, agotados: showAgotados })); } catch (e) {} }
 /* Enlace independiente del laboratorio: …/?laboratorio (o …/laboratorio/)
    Entra directo al laboratorio en Detal, sin la ventana de bienvenida. */
-const LAB_DIRECTO = new URLSearchParams(location.search).has('laboratorio');
+const LAB_DIRECTO = new URLSearchParams(location.search).has('laboratorio') || location.hash === '#colores';
 function startWelcome() {
   const pref = loadPref();
   if (LAB_DIRECTO) {
@@ -3748,10 +3751,16 @@ function wheelSVG(prods, opt = {}){
     `<text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="58" font-weight="600" fill="#383838" font-family="Instrument Sans, system-ui, sans-serif" letter-spacing="-1">${prods.length}</text>
      <text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="13" letter-spacing="5" fill="#585856" font-family="Instrument Sans, system-ui, sans-serif">COLORES</text>
      <line x1="${cx-22}" x2="${cx+22}" y1="${cy+52}" y2="${cy+52}" stroke="url(#${pre}tor)" stroke-width="2.5" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg" class="cw-svg">
-    <defs><filter id="${pre}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".18"/></filter>
-    <linearGradient id="${pre}tor" x1="0" x2="1"><stop offset="0" stop-color="#E088BE"/><stop offset=".33" stop-color="#9878D8"/><stop offset=".66" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient></defs>
-    <g filter="url(#${pre}sh)"><g class="cw-spin">${g}</g></g>${center}</svg>`;
+  return cwLayers(S, pre, `<g filter="url(#${pre}sh)">${g}</g>`, center, opt.layered);
+}
+/* Arma el SVG del círculo. Con layered=true el centro (número y título) va en un SVG aparte y quieto,
+   y las uñas en otro que puede girar entero como una sola imagen (animación liviana). */
+function cwLayers(S, pre, ring, center, layered){
+  const defs = `<defs><filter id="${pre}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".18"/></filter>
+    <linearGradient id="${pre}tor" x1="0" x2="1"><stop offset="0" stop-color="#E088BE"/><stop offset=".33" stop-color="#9878D8"/><stop offset=".66" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient></defs>`;
+  const open = `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"`;
+  if (!layered) return `${open} class="cw-svg">${defs}${ring}${center}</svg>`;
+  return `${open} class="cw-svg cw-rot">${defs}${ring}</svg>` + (center ? `${open} class="cw-center" aria-hidden="true">${center}</svg>` : '');
 }
 
 const CW_FAMILIAS = [['Cat Eye','Cat Eye'],['Aurora Starlit Cat Eye','Aurora Starlit'],['Aurora','Aurora'],
@@ -3779,13 +3788,10 @@ function effectsSVG(prods, opt = {}){
     lab += `<text class="cw-famlbl" x="${(c + lr*Math.cos(am)).toFixed(1)}" y="${(c + lr*Math.sin(am) + 4).toFixed(1)}" text-anchor="middle">${f.l.toUpperCase()}</text>`;
     a0 += ang + gap;
   });
-  return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg" class="cw-svg">
-    <defs><filter id="${pre}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".18"/></filter>
-    <linearGradient id="${pre}tor" x1="0" x2="1"><stop offset="0" stop-color="#E088BE"/><stop offset=".33" stop-color="#9878D8"/><stop offset=".66" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient></defs>
-    <g filter="url(#${pre}sh)"><g class="cw-spin">${g}</g></g><g class="cw-spin">${lab}</g>
+  return cwLayers(S, pre, `<g filter="url(#${pre}sh)">${g}</g>${lab}`, `
     <text x="${c}" y="${c+8}" text-anchor="middle" font-size="58" font-weight="600" fill="#383838" font-family="Instrument Sans, system-ui, sans-serif" letter-spacing="-1">${prods.length}</text>
     <text x="${c}" y="${c+36}" text-anchor="middle" font-size="13" letter-spacing="5" fill="#585856" font-family="Instrument Sans, system-ui, sans-serif">EFECTOS</text>
-    <line x1="${c-22}" x2="${c+22}" y1="${c+52}" y2="${c+52}" stroke="url(#${pre}tor)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    <line x1="${c-22}" x2="${c+22}" y1="${c+52}" y2="${c+52}" stroke="url(#${pre}tor)" stroke-width="2.5" stroke-linecap="round"/>`, opt.layered);
 }
 
 /* ── Estado de la vista ── */
@@ -3898,14 +3904,16 @@ function openWheel(fromHistory) {
   const ov = document.getElementById('cw-overlay');
   if (!cwWheelBuilt) {
     const slots = document.querySelectorAll('#cw-wheel .cw-slot');
-    slots[0].innerHTML = wheelSVG(cwColores(), { prefix: 'c', interactive: true });
-    slots[1].innerHTML = effectsSVG(cwEfectos(), { prefix: 'e', interactive: true });
+    slots[0].innerHTML = wheelSVG(cwColores(), { prefix: 'c', interactive: true, layered: true });
+    slots[1].innerHTML = effectsSVG(cwEfectos(), { prefix: 'e', interactive: true, layered: true });
     document.getElementById('cw-n0').textContent = '· ' + cwColores().length;
     document.getElementById('cw-n1').textContent = '· ' + cwEfectos().length;
     if (!cwEfectos().length) document.getElementById('cw-seg').style.display = 'none';
     cwWheelBuilt = true;
   }
   ov.classList.add('open');
+  ov.classList.remove('spin');
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => ov.classList.add('spin'), 120)));
   document.body.style.overflow = 'hidden';
   requestAnimationFrame(() => cwGoWheel(cwWheelIdx, true));
   if (fromHistory !== true && location.hash !== '#colores') history.pushState({ cw: 1 }, '', '#colores');
@@ -3921,7 +3929,7 @@ function closeWheel(fromHistory) {
   if (fromHistory !== true && history.state && history.state.cw) { history.back(); return; }
   if (fromHistory !== true && location.hash === '#colores') history.replaceState(null, '', location.pathname + location.search);
   cwPauseVideo();
-  document.getElementById('cw-overlay').classList.remove('open');
+  document.getElementById('cw-overlay').classList.remove('open', 'spin');
   document.getElementById('cw-panel').classList.remove('open');
   document.body.style.overflow = '';
   cwOpen = false;
