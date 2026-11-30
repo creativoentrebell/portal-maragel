@@ -2936,15 +2936,17 @@ function savePref() { try { localStorage.setItem(PREF_KEY, JSON.stringify({ modo
 /* Enlace independiente del laboratorio: …/?laboratorio (o …/laboratorio/)
    Entra directo al laboratorio en Detal, sin la ventana de bienvenida. */
 const LAB_DIRECTO = new URLSearchParams(location.search).has('laboratorio') || location.hash === '#colores';
-function startWelcome() {
+let labDirectoActivo = false;   // entró por el enlace del laboratorio y aún no ha pasado al catálogo
+function startWelcome(forzar) {
   const pref = loadPref();
-  if (LAB_DIRECTO) {
+  if (LAB_DIRECTO && !forzar) {
     showAgotados = pref ? !!pref.agotados : false;
     setMode('detal');
+    labDirectoActivo = true;
     openWheel();
     return;
   }
-  if (pref && pref.modo === 'detal') {          // compra personal: entra directo
+  if (!forzar && pref && pref.modo === 'detal') {          // compra personal: entra directo
     showAgotados = !!pref.agotados;
     setMode('detal'); afterWelcome(); return;
   }
@@ -3933,6 +3935,11 @@ function closeWheel(fromHistory) {
   document.getElementById('cw-panel').classList.remove('open');
   document.body.style.overflow = '';
   cwOpen = false;
+  if (labDirectoActivo) {          // venía del enlace del laboratorio: al pasar al catálogo sale la bienvenida
+    labDirectoActivo = false;
+    history.replaceState(null, '', location.pathname);   // quita ?laboratorio / #colores de la dirección
+    startWelcome(true);
+  }
 }
 function cwSelect(id) {
   const p = PRODUCTOS.find(x => x.id === id); if (!p) return;
