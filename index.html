@@ -1557,10 +1557,30 @@
       display: flex; align-items: center; justify-content: center; font-size: 15px; padding-left: 3px;
     }
     .cw-info { width: 100%; margin-top: 14px; }
-    .cw-fam { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-sec); }
-    .cw-name { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.4px; line-height: 1.15; margin: 6px 0 4px; font-style: italic; }
+    .cw-info.pop .cw-name, .cw-info.pop .cw-tone { animation: cwPop .55s cubic-bezier(.32,.72,0,1) both; }
+    .cw-info.pop .cw-tone { animation-delay: .06s; }
+    @keyframes cwPop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .cw-fam { font-size: 0.66rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-sec); }
+    /* Jerarquía: el nombre del color es el protagonista */
+    .cw-name { font-size: 2.9rem; font-weight: 600; letter-spacing: -1.4px; line-height: 1; margin: 8px 0 12px; font-style: italic; color: var(--text); overflow-wrap: anywhere; }
+    .cw-tone { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--border); background: #fff; }
+    .cw-tone i { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.12); }
     .cw-ref { font-size: 0.74rem; letter-spacing: 2.5px; color: var(--text-sec); }
-    .cw-price { font-size: 1.45rem; font-weight: 600; margin: 12px 0 14px; }
+    .cw-price { font-size: 1.15rem; font-weight: 600; margin: 14px 0 14px; color: var(--text-sec); }
+    .cw-price .bf-old { color: #9a9a98; }
+    /* Botón de WhatsApp directo */
+    .cw-buy-col { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+    .cw-qty-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .cw-wa {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+      min-height: 56px; padding: 0 18px; border: none; border-radius: 14px; cursor: pointer;
+      background: #25D366; color: #fff; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.2px;
+      box-shadow: 0 10px 24px -10px rgba(37,211,102,0.75); transition: transform .15s, background .15s;
+    }
+    .cw-wa:hover { background: #1EBE5A; }
+    .cw-wa:active { transform: scale(0.98); }
+    .cw-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .cw-wa-note { font-size: 0.72rem; color: var(--text-sec); }
     .cw-price.sold { color: var(--text-sec); text-decoration: line-through; }
     .cw-out { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--card-bg); border: 1px solid var(--border); font-size: 0.8rem; color: var(--text-sec); }
     .cw-buy { display: flex; gap: 10px; align-items: stretch; }
@@ -1605,8 +1625,9 @@
       .cw-arrow { width: 38px; height: 38px; }
       .cw-play { flex-direction: row; gap: 8px; margin-top: 4px; }
       .cw-play span { width: 36px; height: 36px; font-size: 12px; }
-      .cw-name { font-size: 1.25rem; }
-      .cw-price { margin: 8px 0 12px; font-size: 1.25rem; }
+      .cw-name { font-size: 2.1rem; letter-spacing: -1px; margin: 6px 0 10px; }
+      .cw-price { margin: 10px 0 12px; font-size: 1.05rem; }
+      .cw-wa { min-height: 52px; }
       .cw-back-wrap { display: none; }
     }
 
@@ -1632,7 +1653,14 @@
     .cw-slot.side .cw-nail { pointer-events: none; }
     .cw-famlbl { font-size: 14px; letter-spacing: 1.8px; fill: #585856; font-family: 'Instrument Sans', system-ui, sans-serif; }
     .cw-sheet-x { display: none; }
-    @media (prefers-reduced-motion: reduce) { .cw-overlay.open { animation: none; } .cw-panel { transition-duration: .01s !important; } }
+    /* Al abrir el laboratorio los círculos giran un poco y se asientan */
+    .cw-spin { transform-box: view-box; transform-origin: 50% 50%; }
+    .cw-overlay.open .cw-slot .cw-spin { animation: cwSpin 2.4s cubic-bezier(.16,1,.3,1) both; }
+    .cw-overlay.open .cw-slot[data-i="1"] .cw-spin { animation-name: cwSpinR; }
+    @keyframes cwSpin  { from { transform: rotate(-70deg); } to { transform: rotate(0deg); } }
+    @keyframes cwSpinR { from { transform: rotate(70deg); }  to { transform: rotate(0deg); } }
+    @media (prefers-reduced-motion: reduce) { .cw-overlay.open { animation: none; } .cw-panel { transition-duration: .01s !important; }
+      .cw-overlay.open .cw-slot .cw-spin, .cw-info.pop .cw-name, .cw-info.pop .cw-tone { animation: none; } }
     @media (max-width: 960px) {
       .cw-track { --off: 64%; width: 86%; }
       .cw-seg { margin: 4px 0 0; }
@@ -2902,8 +2930,17 @@ function clickDetal() {
 let wlModo = 'detal', wlAgot = false;
 function loadPref() { try { return JSON.parse(localStorage.getItem(PREF_KEY)); } catch (e) { return null; } }
 function savePref() { try { localStorage.setItem(PREF_KEY, JSON.stringify({ modo: currentMode, agotados: showAgotados })); } catch (e) {} }
+/* Enlace independiente del laboratorio: …/?laboratorio (o …/laboratorio/)
+   Entra directo al laboratorio en Detal, sin la ventana de bienvenida. */
+const LAB_DIRECTO = new URLSearchParams(location.search).has('laboratorio');
 function startWelcome() {
   const pref = loadPref();
+  if (LAB_DIRECTO) {
+    showAgotados = pref ? !!pref.agotados : false;
+    setMode('detal');
+    openWheel();
+    return;
+  }
   if (pref && pref.modo === 'detal') {          // compra personal: entra directo
     showAgotados = !!pref.agotados;
     setMode('detal'); afterWelcome(); return;
@@ -3368,8 +3405,9 @@ function cartClear() {
 }
 
 /* ── Menú de destinos WhatsApp ── */
+let WA_MSG = null;   // mensaje del laboratorio (si está, se envía en lugar del carrito)
 function openWaMenu() {
-  if (CART.length === 0) return;
+  if (CART.length === 0 && !WA_MSG) return;
   const destinos = currentMode === 'catalogo' ? WHATSAPP_DESTINOS.sinprecios
                  : currentMode === 'detal'    ? WHATSAPP_DESTINOS.detal
                  : WHATSAPP_DESTINOS.mayorista;
@@ -3396,7 +3434,7 @@ function openWaMenu() {
   list.innerHTML = html;
   document.getElementById('wa-overlay').classList.add('open');
 }
-function closeWaMenu() { document.getElementById('wa-overlay').classList.remove('open'); }
+function closeWaMenu() { document.getElementById('wa-overlay').classList.remove('open'); WA_MSG = null; }
 
 /* ── Formulario de datos del cliente ── */
 // Variable global: conserva lo escrito durante toda la sesión, aunque el
@@ -3567,7 +3605,7 @@ function sendWa(destIdx) {
                  : currentMode === 'detal'    ? WHATSAPP_DESTINOS.detal
                  : WHATSAPP_DESTINOS.mayorista;
   const d = destinos[destIdx]; if (!d) return;
-  const text = encodeURIComponent(buildWaMessage());
+  const text = encodeURIComponent(WA_MSG || buildWaMessage());
   const url = d.numero
     ? `https://api.whatsapp.com/send?phone=${d.numero}&text=${text}`
     : `https://api.whatsapp.com/send?text=${text}`;
@@ -3713,7 +3751,7 @@ function wheelSVG(prods, opt = {}){
   return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg" class="cw-svg">
     <defs><filter id="${pre}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".18"/></filter>
     <linearGradient id="${pre}tor" x1="0" x2="1"><stop offset="0" stop-color="#E088BE"/><stop offset=".33" stop-color="#9878D8"/><stop offset=".66" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient></defs>
-    <g filter="url(#${pre}sh)">${g}</g>${center}</svg>`;
+    <g filter="url(#${pre}sh)"><g class="cw-spin">${g}</g></g>${center}</svg>`;
 }
 
 const CW_FAMILIAS = [['Cat Eye','Cat Eye'],['Aurora Starlit Cat Eye','Aurora Starlit'],['Aurora','Aurora'],
@@ -3744,7 +3782,7 @@ function effectsSVG(prods, opt = {}){
   return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg" class="cw-svg">
     <defs><filter id="${pre}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".18"/></filter>
     <linearGradient id="${pre}tor" x1="0" x2="1"><stop offset="0" stop-color="#E088BE"/><stop offset=".33" stop-color="#9878D8"/><stop offset=".66" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient></defs>
-    <g filter="url(#${pre}sh)">${g}</g>${lab}
+    <g filter="url(#${pre}sh)"><g class="cw-spin">${g}</g></g><g class="cw-spin">${lab}</g>
     <text x="${c}" y="${c+8}" text-anchor="middle" font-size="58" font-weight="600" fill="#383838" font-family="Instrument Sans, system-ui, sans-serif" letter-spacing="-1">${prods.length}</text>
     <text x="${c}" y="${c+36}" text-anchor="middle" font-size="13" letter-spacing="5" fill="#585856" font-family="Instrument Sans, system-ui, sans-serif">EFECTOS</text>
     <line x1="${c-22}" x2="${c+22}" y1="${c+52}" y2="${c+52}" stroke="url(#${pre}tor)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
@@ -3947,21 +3985,56 @@ function cwRenderPanel() {
   document.getElementById('cw-prev').style.visibility = cwSlides.length > 1 ? '' : 'hidden';
   document.getElementById('cw-next').style.visibility = cwSlides.length > 1 ? '' : 'hidden';
   document.getElementById('cw-play').style.display = cwHasVideo() ? '' : 'none';
-  document.getElementById('cw-info').innerHTML = `
-    <div class="cw-fam">${escHtml(p.subcategoria)}</div>
-    <div class="cw-name">${escHtml(p.nombre)}</div>
-    <div class="cw-ref">REFERENCIA ${escHtml(p.referencia)}</div>
+  const info = document.getElementById('cw-info');
+  info.innerHTML = `
+    <div class="cw-fam">${escHtml(p.categoria)} · ${escHtml(p.subcategoria)}</div>
+    <div class="cw-name">${escHtml(cwNombreCorto(p))}</div>
+    <div class="cw-tone"><i style="background:${p.agotado ? '#D6D6D4' : p.tono}"></i><span class="cw-ref">REF ${escHtml(p.referencia)}</span></div>
     <div class="cw-price${p.agotado ? ' sold' : ''}">${price}</div>
     ${p.agotado ? '<div class="cw-out">Agotado temporalmente</div>' : `
-    <div class="cw-buy">
-      <div class="qty-selector">
-        <button class="qty-btn" id="cw-qminus" onclick="cwQty(-1)" disabled aria-label="Menos">−</button>
-        <input type="text" inputmode="numeric" class="qty-value" id="cw-qty" value="1" aria-label="Cantidad"
-               oninput="this.value=this.value.replace(/[^0-9]/g,'')" onblur="cwQty(0)">
-        <button class="qty-btn" onclick="cwQty(1)" aria-label="Más">+</button>
+    <div class="cw-buy-col">
+      <div class="cw-qty-row">
+        <span class="order-label">Cantidad</span>
+        <div class="qty-selector">
+          <button class="qty-btn" id="cw-qminus" onclick="cwQty(-1)" disabled aria-label="Menos">−</button>
+          <input type="text" inputmode="numeric" class="qty-value" id="cw-qty" value="1" aria-label="Cantidad"
+                 oninput="this.value=this.value.replace(/[^0-9]/g,'')" onblur="cwQty(0)">
+          <button class="qty-btn" onclick="cwQty(1)" aria-label="Más">+</button>
+        </div>
       </div>
-      <button class="btn-add-cart" id="cw-add" onclick="cwAdd()">Agregar al pedido</button>
+      <button class="cw-wa" onclick="cwWhatsApp()">${CW_WA_ICON}Pedir por WhatsApp</button>
+      ${currentMode === 'mayorista' ? '<div class="cw-wa-note">Eliges tu asesora y se abre WhatsApp con el pedido listo.</div>' : ''}
     </div>`}`;
+  info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop');   // el nombre entra con una animación corta
+}
+/* Nombre protagonista: sin el prefijo genérico "Esmalte en Gel" (ej. "Rojo 034") */
+function cwNombreCorto(p) {
+  const n = String(p.nombre || '').replace(/^\s*esmalte(\s+semipermanente)?(\s+en\s+gel)?\s+/i, '').trim();
+  return n || p.nombre;
+}
+const CW_WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>';
+/* Pedido directo por WhatsApp desde el laboratorio (no pasa por el carrito) */
+function cwWaMessage(p, qty) {
+  const unit = cartUnitPrice(p), lis = cartListPrice(p);
+  let m = `Hola 👋 Quiero pedir este esmalte del *Laboratorio de colores Maragel*:\n\n`;
+  m += `*${p.nombre}*\n- Ref: ${p.referencia}${p.preventa ? ' _(Preventa)_' : ''}\n- Cantidad: ${qty}\n`;
+  if (unit == null) m += `- Precio: a confirmar\n`;
+  else {
+    m += `- Precio ${currentMode === 'mayorista' ? 'mayorista' : 'detal'}: ${fmtPrice(unit)} c/u${(lis != null && lis > unit) ? ` _(antes ${fmtPrice(lis)} · Black Days ${bfPct(p)}%, pago de contado)_` : ''}\n`;
+    if (qty > 1) m += `- Subtotal: *${fmtPrice(unit * qty)}*\n`;
+  }
+  m += `\nVer el color: ${location.origin}${location.pathname}#${encodeURIComponent(p.id)}`;
+  return m;
+}
+function cwWhatsApp() {
+  const p = cwSel; if (!p || p.agotado) return;
+  const qty = parseInt(document.getElementById('cw-qty').value, 10) || 1;
+  const msg = cwWaMessage(p, qty);
+  if (currentMode === 'mayorista') { WA_MSG = msg; openWaMenu(); return; }   // mayorista: elige su asesora
+  const num = (WHATSAPP_DESTINOS.detal.find(d => d.numero) || {}).numero;  // detal: Atención al Cliente
+  const url = num ? `https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}`
+                  : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener');
 }
 function cwGo(i) {
   if (!cwSlides.length) return;
