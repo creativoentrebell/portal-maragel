@@ -142,6 +142,9 @@
       padding: 3px 7px; border-radius: 3px;
     }
     .bs-visual .badge-preventa { top: 12px; right: 12px; }
+    .badge-restock { position: absolute; top: 9px; right: 9px; z-index: 3; background: linear-gradient(90deg, #78A0D8, #78D4C0); color: #fff;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; }
+    .bs-visual .badge-restock { top: 12px; right: 12px; }
 
     /* ── TORNASOL / IRIDISCENTE ─────────────────── */
     @keyframes shimmer {
@@ -1202,6 +1205,7 @@
     .bdg svg { width: 10px; height: 10px; flex-shrink: 0; }
     .bdg-new { background: var(--text); color: #fff; }
     .bdg-pre { background: linear-gradient(90deg, #E088BE, #9878D8); color: #fff; }
+    .bdg-rst { background: linear-gradient(90deg, #78A0D8, #78D4C0); color: #fff; }
     .bdg-out { background: rgba(255,255,255,0.92); color: var(--text-sec); border: 1px solid var(--border); }
 
     /* Paginación */
@@ -1527,6 +1531,7 @@
     }
     .cw-legend { display: flex; align-items: center; gap: 6px; letter-spacing: 1px; }
     .cw-legend i { width: 10px; height: 16px; border-radius: 5px 5px 4px 4px; background: #D6D6D4; display: inline-block; }
+    .cw-legdot.rst { background: linear-gradient(135deg, #78A0D8, #78D4C0); }
     .cw-legends { display: flex; align-items: center; gap: 16px; }
     .cw-legdot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #E088BE, #9878D8); box-shadow: 0 0 0 2px #fff, 0 1px 3px rgba(0,0,0,.2); display: inline-block; }
 
@@ -1579,6 +1584,7 @@
     .cw-pre { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
               background: linear-gradient(90deg, #E088BE, #9878D8); color: #fff; font-size: 0.68rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
     .cw-pre svg { width: 13px; height: 13px; }
+    .cw-pre.cw-rst { background: linear-gradient(90deg, #78A0D8, #78D4C0); }
     .cw-tags { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
     .cw-price { font-size: 1.15rem; font-weight: 600; margin: 14px 0 14px; color: var(--text-sec); }
     /* Botón de WhatsApp directo */
@@ -2029,7 +2035,7 @@
         <div class="cw-slot" data-i="1"></div>
       </div>
       <div class="cw-hint">Toca una uña · desliza para cambiar de círculo</div>
-      <div class="cw-foot"><span>Color y calidad que evolucionan</span><span class="cw-legends"><span class="cw-legend"><b class="cw-legdot"></b>Preventa</span><span class="cw-legend"><i></i>Agotado</span></span></div>
+      <div class="cw-foot"><span>Color y calidad que evolucionan</span><span class="cw-legends"><span class="cw-legend"><b class="cw-legdot rst"></b>Restock</span><span class="cw-legend"><b class="cw-legdot"></b>Preventa</span><span class="cw-legend"><i></i>Agotado</span></span></div>
     </div>
     <aside class="cw-panel" id="cw-panel">
       <button class="cw-sheet-close" onclick="cwCloseSheet()" aria-label="Cerrar y ver todos los colores">Ver todos los colores</button>
@@ -2145,7 +2151,7 @@ function bsCard(p, rankNum) {
       <div class="bs-visual">
         <div class="bs-ref-ghost">${p.referencia}</div>
         ${rankNum ? `<div class="bs-rank tornasol">#${rankNum}</div>` : ''}
-        ${p.preventa ? '<div class="badge-preventa">Preventa</div>' : ''}
+        ${p.preventa ? '<div class="badge-preventa">Preventa</div>' : (p.restock ? '<div class="badge-restock">Restock</div>' : '')}
         <div class="bs-swatch" id="${swId}">
           <img src="${p.imagen}" alt="${p.nombre}"
                onload="this.closest('.bs-visual').classList.add('has-photo')"
@@ -2184,7 +2190,7 @@ const PER_PAGE   = 48;
 const PREF_KEY   = 'maragel_bienvenida';
 const RECENT_KEY = 'maragel_vistos';
 
-let activeSub = null, soloPreventa = false, priceMin = null, priceMax = null;
+let activeSub = null, soloPreventa = false, soloRestock = false, priceMin = null, priceMax = null;
 let sortBy = 'relevantes', page = 1, searchRaw = '';
 let modalIsOpen = false, fpOpen = false, searchTimer = null;
 
@@ -2200,6 +2206,7 @@ const STOP = new Set(['ref','referencia','de','del','la','el','los','las','para'
 const ICON = {
   star:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>',
+  restock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   ban:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
   folder:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h6l2 2h8v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>',
@@ -2280,6 +2287,7 @@ function passes(p, skip, scores) {
   if (!showAgotados && p.agotado) return false;
   if (soloNuevos && !p.nuevo) return false;
   if (soloPreventa && !p.preventa) return false;
+  if (soloRestock && !p.restock) return false;
   if (!skip.price && (priceMin != null || priceMax != null)) {
     const v = priceOf(p); if (v == null) return false;
     if (priceMin != null && v < priceMin) return false;
@@ -2302,11 +2310,11 @@ function sortList(list, scores) {
   return list.slice().sort(fns[sortBy] || fns.relevantes);
 }
 function filtersActive() {
-  return activeCat !== 'Todos' || !!activeSub || soloNuevos || soloPreventa ||
+  return activeCat !== 'Todos' || !!activeSub || soloNuevos || soloPreventa || soloRestock ||
          priceMin != null || priceMax != null || searchOn();
 }
 function filterCount() {
-  return (activeCat !== 'Todos') + !!activeSub + soloNuevos + soloPreventa +
+  return (activeCat !== 'Todos') + !!activeSub + soloNuevos + soloPreventa + soloRestock +
          (priceMin != null || priceMax != null) + (!showAgotados);
 }
 
@@ -2425,6 +2433,7 @@ function swHTML(title, sub, on, fn) {
 function filtersHTML(scores) {
   let h = '';
   if (PRODUCTOS.some(p => p.nuevo))    h += swHTML('Solo nuevos', 'Lo que acaba de llegar', soloNuevos, 'toggleNuevos()');
+  if (PRODUCTOS.some(p => p.restock))  h += swHTML('Solo restock', 'Volvieron a llegar', soloRestock, 'toggleRestock()');
   if (PRODUCTOS.some(p => p.preventa)) h += swHTML('Solo preventa', 'Apártalos antes de que lleguen', soloPreventa, 'togglePreventa()');
   h += swHTML('Mostrar agotados', 'Incluye los que no hay en stock', showAgotados, 'toggleAgotados()');
 
@@ -2472,6 +2481,7 @@ function chipsHTML() {
   if (activeCat !== 'Todos') chip(activeCat, 'clearCat()');
   if (activeSub) chip(activeSub, 'setSub(null)');
   if (soloNuevos) chip('Solo nuevos', 'toggleNuevos()');
+  if (soloRestock) chip('Solo restock', 'toggleRestock()');
   if (soloPreventa) chip('Solo preventa', 'togglePreventa()');
   if (priceMin != null || priceMax != null) chip(priceChipLabel(), 'setPrice(null, null)');
   if (!showAgotados) chip('Sin agotados', 'toggleAgotados()');
@@ -2496,7 +2506,7 @@ function pagerHTML(pages) {
 
 function emptyHTML(scores) {
   const q = searchRaw.trim();
-  const otherFilters = activeCat !== 'Todos' || activeSub || soloNuevos || soloPreventa ||
+  const otherFilters = activeCat !== 'Todos' || activeSub || soloNuevos || soloPreventa || soloRestock ||
                        priceMin != null || priceMax != null || !showAgotados;
   let h = '<div class="empty">';
   if (searchOn()) {
@@ -2546,6 +2556,7 @@ function setSub(s) { activeSub = s || null; page = 1; render({ scroll: true }); 
 function goHome() { resetSearchBox(); clearAll(); }
 function toggleNuevos()   { soloNuevos = !soloNuevos; page = 1; render(); }
 function togglePreventa() { soloPreventa = !soloPreventa; page = 1; render(); }
+function toggleRestock()  { soloRestock = !soloRestock; page = 1; render(); }
 function toggleAgotados() {
   showAgotados = !showAgotados; page = 1; savePref(); render();
   if (modalIsOpen && gProd) buildModalInfo();
@@ -2560,11 +2571,11 @@ function applyPrice(el) {
 }
 function pickSort(k) { sortBy = k; page = 1; closeSort(); render(); }
 function clearAll() {
-  activeCat = 'Todos'; activeSub = null; soloNuevos = false; soloPreventa = false;
+  activeCat = 'Todos'; activeSub = null; soloNuevos = false; soloPreventa = false; soloRestock = false;
   priceMin = priceMax = null; page = 1; resetSearchBox(); render();
 }
 function searchEverywhere() {
-  activeCat = 'Todos'; activeSub = null; soloNuevos = false; soloPreventa = false;
+  activeCat = 'Todos'; activeSub = null; soloNuevos = false; soloPreventa = false; soloRestock = false;
   priceMin = priceMax = null; showAgotados = true; page = 1; render();
 }
 
@@ -2662,6 +2673,7 @@ function badgesHTML(p) {
   if (isDU(p))       b.push('<span class="bdg bdg-du">DU</span>');
   if (p.best_seller) b.push(`<span class="bdg tornasol">${ICON.star}Más vendido</span>`);
   if (p.nuevo)       b.push(`<span class="bdg bdg-new">${ICON.spark}Nuevo</span>`);
+  if (p.restock)     b.push(`<span class="bdg bdg-rst">${ICON.restock}Restock</span>`);
   if (p.preventa)    b.push(`<span class="bdg bdg-pre">${ICON.clock}Preventa</span>`);
   if (p.agotado)     b.push(`<span class="bdg bdg-out">${ICON.ban}Agotado</span>`);
   return b.length ? `<div class="badges">${b.join('')}</div>` : '';
@@ -2998,7 +3010,7 @@ function buildModalInfo() {
       <div class="modal-cat">${duChip(p)}${subLabel}</div>
     </div>
     <div class="modal-name${cwNombreCorto(p).length <= 24 ? ' big' : ''}">${cwNombreCorto(p)}</div>
-    <div class="cw-tags modal-tags"><div class="cw-tone${p.tono ? '' : ' no-dot'}">${p.tono ? `<i style="background:${p.agotado ? '#D6D6D4' : p.tono}"></i>` : ''}<span class="cw-ref">REF ${escHtml(p.referencia)}</span></div>${p.preventa ? `<span class="cw-pre">${ICON.clock}Preventa</span>` : ''}</div>
+    <div class="cw-tags modal-tags"><div class="cw-tone${p.tono ? '' : ' no-dot'}">${p.tono ? `<i style="background:${p.agotado ? '#D6D6D4' : p.tono}"></i>` : ''}<span class="cw-ref">REF ${escHtml(p.referencia)}</span></div>${p.restock ? `<span class="cw-pre cw-rst">${ICON.restock}Restock</span>` : ''}${p.preventa ? `<span class="cw-pre">${ICON.clock}Preventa</span>` : ''}</div>
     ${showPrice ? `<div class="modal-price-row">
       <div class="modal-price" data-detal="${pDetal}" data-mayorista="${pMay}">${getDisplayPrice(p)}</div>
     </div>` : ''}
@@ -3391,7 +3403,7 @@ function buildWaMessage() {
     nUnid += it.cantidad;
     msg += `\n*${i+1}. ${p.nombre}*\n`;
     if (isDU(p)) msg += `- Marca: *DU*\n`;
-    msg += `- Ref: ${p.referencia}${p.preventa ? ' _(Preventa)_' : ''}\n`;
+    msg += `- Ref: ${p.referencia}${p.preventa ? ' _(Preventa)_' : ''}${p.restock ? ' _(Restock)_' : ''}\n`;
     if (it.nota) msg += `- Nota: ${it.nota}\n`;
     if (currentMode === 'catalogo') {
       msg += `- Cantidad: ${it.cantidad}\n`;
@@ -3594,7 +3606,8 @@ function wheelSVG(prods, opt = {}){
 function cwLayers(S, pre, ring, center, layered){
   const defs = `<defs><filter id="${pre}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".18"/></filter>
     <linearGradient id="${pre}tor" x1="0" x2="1"><stop offset="0" stop-color="#E088BE"/><stop offset=".33" stop-color="#9878D8"/><stop offset=".66" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient>
-    <linearGradient id="${pre}pre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E088BE"/><stop offset="1" stop-color="#9878D8"/></linearGradient></defs>`;
+    <linearGradient id="${pre}pre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E088BE"/><stop offset="1" stop-color="#9878D8"/></linearGradient>
+    <linearGradient id="${pre}rst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78A0D8"/><stop offset="1" stop-color="#78D4C0"/></linearGradient></defs>`;
   const open = `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"`;
   if (!layered) return `${open} class="cw-svg">${defs}${ring}${center}</svg>`;
   return `${open} class="cw-svg cw-rot">${defs}${ring}</svg>` + (center ? `${open} class="cw-center" aria-hidden="true">${center}</svg>` : '');
@@ -3609,10 +3622,10 @@ function nailG(p, a, R, w, h, cx, cy, pre, interactive){
       <rect x="${(-w*.75).toFixed(1)}" y="${(-h*1.08).toFixed(1)}" width="${(w*1.5).toFixed(1)}" height="${(h*1.16).toFixed(1)}" fill="transparent"/>
       ${nailSVG(p.tono, w, h, pre + p.id, p.agotado, CW_FX[p.subcategoria])}${cwPreDot(p, w, h, pre)}</g></g>`;
 }
-/* Puntito de Preventa en la punta de la uña (como el aviso de una notificación) */
+/* Puntito de Preventa / Restock en la punta de la uña (como el aviso de una notificación) */
 function cwPreDot(p, w, h, pre){
-  if (!p.preventa) return '';
-  return `<circle class="cw-predot" cx="${(w*.42).toFixed(1)}" cy="${(-h*.93).toFixed(1)}" r="${Math.max(w*.26, 7).toFixed(1)}" fill="url(#${pre}pre)" stroke="#fff" stroke-width="${Math.max(w*.09, 2.4).toFixed(1)}"/>`;
+  if (!p.preventa && !p.restock) return '';
+  return `<circle class="cw-predot" cx="${(w*.42).toFixed(1)}" cy="${(-h*.93).toFixed(1)}" r="${Math.max(w*.26, 7).toFixed(1)}" fill="url(#${pre}${p.preventa ? 'pre' : 'rst'})" stroke="#fff" stroke-width="${Math.max(w*.09, 2.4).toFixed(1)}"/>`;
 }
 /* Círculo de efectos: un sector por familia (con su nombre), dos anillos dentro de cada sector */
 function effectsSVG(prods, opt = {}){
@@ -3844,7 +3857,7 @@ function cwRenderPanel() {
   info.innerHTML = `
     <div class="cw-fam">${escHtml(p.categoria)} · ${escHtml(p.subcategoria)}</div>
     <div class="cw-name">${escHtml(cwNombreCorto(p))}</div>
-    <div class="cw-tags"><div class="cw-tone"><i style="background:${p.agotado ? '#D6D6D4' : p.tono}"></i><span class="cw-ref">REF ${escHtml(p.referencia)}</span></div>${p.preventa ? `<span class="cw-pre">${ICON.clock}Preventa</span>` : ''}</div>
+    <div class="cw-tags"><div class="cw-tone"><i style="background:${p.agotado ? '#D6D6D4' : p.tono}"></i><span class="cw-ref">REF ${escHtml(p.referencia)}</span></div>${p.restock ? `<span class="cw-pre cw-rst">${ICON.restock}Restock</span>` : ''}${p.preventa ? `<span class="cw-pre">${ICON.clock}Preventa</span>` : ''}</div>
     <div class="cw-price${p.agotado ? ' sold' : ''}">${price}</div>
     ${p.agotado ? '<div class="cw-out">Agotado temporalmente</div>' : `
     <div class="cw-buy-col">
@@ -3872,7 +3885,7 @@ const CW_WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tr
 function cwWaMessage(p, qty) {
   const unit = cartUnitPrice(p);
   let m = `Hola 👋 Quiero pedir este esmalte del *Laboratorio de colores Maragel*:\n\n`;
-  m += `*${p.nombre}*\n- Ref: ${p.referencia}${p.preventa ? ' _(Preventa)_' : ''}\n- Cantidad: ${qty}\n`;
+  m += `*${p.nombre}*\n- Ref: ${p.referencia}${p.preventa ? ' _(Preventa)_' : ''}${p.restock ? ' _(Restock)_' : ''}\n- Cantidad: ${qty}\n`;
   if (unit == null) m += `- Precio: a confirmar\n`;
   else {
     m += `- Precio ${currentMode === 'mayorista' ? 'mayorista' : 'detal'}: ${fmtPrice(unit)} c/u\n`;
