@@ -5783,6 +5783,31 @@
     ]
   },
   {
+    "id": "p362",
+    "nombre": "Esmalte en Gel 362",
+    "referencia": "362",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Rojos",
+    "descripcion": "",
+    "imagen": "img/color/B362.webp",
+    "agotado": false,
+    "nuevo": true,
+    "best_seller": false,
+    "color_blob": "",
+    "tono": "#6A170D",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B362.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 362.mp4"
+      }
+    ]
+  },
+  {
     "id": "p300",
     "nombre": "Cat Eye 300",
     "referencia": "300",
@@ -6004,6 +6029,7 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
+    "restock": true,
     "color_blob": "",
     "tono": "#685348",
     "galeria": [
@@ -6014,6 +6040,10 @@
       {
         "tipo": "foto",
         "src": "img/esmalte/307.jpg"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 307.mp4"
       }
     ]
   },
@@ -6075,12 +6105,23 @@
     "categoria": "Esmaltes en Gel",
     "subcategoria": "Cat Eye",
     "descripcion": "",
-    "imagen": "",
+    "imagen": "img/color/B316.webp",
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
+    "restock": true,
     "color_blob": "",
-    "tono": "#8F8A90"
+    "tono": "#BEA051",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B316.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 316.mp4"
+      }
+    ]
   },
   {
     "id": "p310",
