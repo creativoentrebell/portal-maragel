@@ -192,7 +192,7 @@
     "imagen": "img/color/LIMG16.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 13,
+    "best_seller": false,
     "color_blob": ""
   },
   {
@@ -206,7 +206,7 @@
     "imagen": "img/color/LIMG16.webp",
     "agotado": false,
     "nuevo": true,
-    "best_seller": false,
+    "best_seller": 11,
     "color_blob": ""
   },
   {
@@ -220,7 +220,7 @@
     "imagen": "img/color/PRECOF-L 1.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 9,
+    "best_seller": false,
     "color_blob": "",
     "galeria": [
       {
@@ -482,7 +482,7 @@
     "imagen": "img/esmalte/54-1-ECOMM.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 2,
+    "best_seller": 5,
     "color_blob": ""
   },
   {
@@ -496,7 +496,7 @@
     "imagen": "img/color/54-3.png",
     "agotado": false,
     "nuevo": false,
-    "best_seller": false,
+    "best_seller": 12,
     "color_blob": "",
     "galeria": [
       {
@@ -520,7 +520,7 @@
     "imagen": "img/color/54-5.png",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 1,
+    "best_seller": 3,
     "color_blob": "",
     "galeria": [
       {
@@ -596,7 +596,7 @@
     "imagen": "img/color/LIMG1.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 11,
+    "best_seller": false,
     "color_blob": ""
   },
   {
@@ -624,7 +624,7 @@
     "imagen": "img/color/LIMG2.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 12,
+    "best_seller": false,
     "color_blob": ""
   },
   {
@@ -652,7 +652,7 @@
     "imagen": "img/color/LIMG3.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 6,
+    "best_seller": 10,
     "color_blob": ""
   },
   {
@@ -666,7 +666,7 @@
     "imagen": "img/color/LIMG3.webp",
     "agotado": false,
     "nuevo": true,
-    "best_seller": false,
+    "best_seller": 4,
     "color_blob": ""
   },
   {
@@ -680,7 +680,7 @@
     "imagen": "img/color/LIMG4.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 10,
+    "best_seller": 16,
     "color_blob": ""
   },
   {
@@ -694,7 +694,7 @@
     "imagen": "img/color/LIMG4.webp",
     "agotado": false,
     "nuevo": true,
-    "best_seller": false,
+    "best_seller": 6,
     "color_blob": ""
   },
   {
@@ -708,7 +708,7 @@
     "imagen": "img/color/LIMG20.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 7,
+    "best_seller": 15,
     "color_blob": ""
   },
   {
@@ -722,7 +722,7 @@
     "imagen": "img/color/LIMG20.webp",
     "agotado": false,
     "nuevo": true,
-    "best_seller": false,
+    "best_seller": 17,
     "color_blob": ""
   },
   {
@@ -736,7 +736,7 @@
     "imagen": "img/color/LIMG15.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 5,
+    "best_seller": false,
     "color_blob": ""
   },
   {
@@ -750,7 +750,7 @@
     "imagen": "img/color/LIMG15.webp",
     "agotado": false,
     "nuevo": true,
-    "best_seller": false,
+    "best_seller": 14,
     "color_blob": ""
   },
   {
@@ -4110,7 +4110,7 @@
     "imagen": "img/color/B026.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 4,
+    "best_seller": false,
     "color_blob": "",
     "tono": "#030705",
     "galeria": [
@@ -4139,7 +4139,7 @@
     "imagen": "img/color/B001.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 3,
+    "best_seller": 2,
     "color_blob": "",
     "tono": "#F8F9F8",
     "galeria": [
@@ -4361,7 +4361,7 @@
     "imagen": "img/color/B099.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": false,
+    "best_seller": 1,
     "preventa": true,
     "color_blob": "",
     "tono": "#C388A4"
@@ -5510,7 +5510,7 @@
     "imagen": "img/color/PRESQ-M.png",
     "agotado": false,
     "nuevo": false,
-    "best_seller": 8,
+    "best_seller": false,
     "color_blob": ""
   },
   {
@@ -8186,7 +8186,7 @@
     "imagen": "img/unas/PADS3.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": false,
+    "best_seller": 13,
     "color_blob": ""
   },
   {
@@ -8201,7 +8201,7 @@
     "imagen": "img/unas/CUB-02.png",
     "agotado": false,
     "nuevo": false,
-    "best_seller": false,
+    "best_seller": 8,
     "color_blob": ""
   },
   {
@@ -8377,7 +8377,7 @@
     "imagen": "img/unas/CORT8850.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": false,
+    "best_seller": 7,
     "color_blob": ""
   },
   {
@@ -8597,7 +8597,7 @@
     "imagen": "img/unas/0010.webp",
     "agotado": false,
     "nuevo": false,
-    "best_seller": false,
+    "best_seller": 9,
     "color_blob": ""
   },
   {
