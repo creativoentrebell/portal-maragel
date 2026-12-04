@@ -1283,6 +1283,84 @@
     ]
   },
   {
+    "id": "p205",
+    "nombre": "Esmalte en Gel 205",
+    "referencia": "205",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Amarillos y Naranjas",
+    "descripcion": "",
+    "imagen": "img/color/B205.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D7B102",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B205.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 205.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p206",
+    "nombre": "Esmalte en Gel 206",
+    "referencia": "206",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Amarillos y Naranjas",
+    "descripcion": "",
+    "imagen": "img/color/B206.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#E05B58",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B206.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 206.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p207",
+    "nombre": "Esmalte en Gel Amarillo 207",
+    "referencia": "207",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Amarillos y Naranjas",
+    "descripcion": "",
+    "imagen": "img/color/B207.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#CAB31E",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B207.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 207.mp4"
+      }
+    ]
+  },
+  {
     "id": "p242",
     "nombre": "Esmalte en Gel Verde 242",
     "referencia": "242",
@@ -1534,6 +1612,32 @@
       {
         "tipo": "video",
         "src": "img/video/Ref 188.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p240",
+    "nombre": "Esmalte en Gel 240",
+    "referencia": "240",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Verdes",
+    "descripcion": "",
+    "imagen": "img/color/B240.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#8ED1D2",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B240.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 240.mp4"
       }
     ]
   },
@@ -2284,6 +2388,32 @@
     ]
   },
   {
+    "id": "p211",
+    "nombre": "Esmalte en Gel Azul 211",
+    "referencia": "211",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Azules y Lilas",
+    "descripcion": "",
+    "imagen": "img/color/B211.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#3A61C0",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B211.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 211.mp4"
+      }
+    ]
+  },
+  {
     "id": "p221",
     "nombre": "Esmalte en Gel Rosa 221",
     "referencia": "221",
@@ -2590,6 +2720,58 @@
       {
         "tipo": "video",
         "src": "img/video/Ref 192.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p210",
+    "nombre": "Esmalte en Gel 210",
+    "referencia": "210",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Rosas",
+    "descripcion": "",
+    "imagen": "img/color/B210.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#C8607A",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B210.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 210.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p217",
+    "nombre": "Esmalte en Gel Rosa 217",
+    "referencia": "217",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Rosas",
+    "descripcion": "",
+    "imagen": "img/color/B217.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D197AE",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B217.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 217.mp4"
       }
     ]
   },
@@ -3636,6 +3818,56 @@
     ]
   },
   {
+    "id": "p368",
+    "nombre": "Esmalte en Gel 368",
+    "referencia": "368",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Nudes",
+    "descripcion": "",
+    "imagen": "img/color/B368.webp",
+    "agotado": false,
+    "nuevo": true,
+    "best_seller": false,
+    "color_blob": "",
+    "tono": "#E6DEC0",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B368.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 368.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p370",
+    "nombre": "Esmalte en Gel 370",
+    "referencia": "370",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Nudes",
+    "descripcion": "",
+    "imagen": "img/color/B370.webp",
+    "agotado": false,
+    "nuevo": true,
+    "best_seller": false,
+    "color_blob": "",
+    "tono": "#E8CDB0",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B370.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 370.mp4"
+      }
+    ]
+  },
+  {
     "id": "p023",
     "nombre": "Esmalte en Gel Nude Gris 023",
     "referencia": "023",
@@ -3647,7 +3879,7 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
     "tono": "#B09C85",
     "galeria": [
@@ -4022,6 +4254,84 @@
       {
         "tipo": "foto",
         "src": "img/esmalte/267-ECOMM.webp"
+      }
+    ]
+  },
+  {
+    "id": "p214",
+    "nombre": "Esmalte en Gel 214",
+    "referencia": "214",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos con Brillo",
+    "descripcion": "",
+    "imagen": "img/color/B214.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D08A7C",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B214.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 214.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p264",
+    "nombre": "Esmalte en Gel Traslúcido con Brillo 264",
+    "referencia": "264",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos con Brillo",
+    "descripcion": "",
+    "imagen": "img/color/B264.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D27F8C",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B264.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 264.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p271",
+    "nombre": "Esmalte en Gel Traslúcido con Brillo 271",
+    "referencia": "271",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos con Brillo",
+    "descripcion": "",
+    "imagen": "img/color/B271.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D07E90",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B271.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 271.mp4"
       }
     ]
   },
@@ -4455,6 +4765,32 @@
     ]
   },
   {
+    "id": "p212",
+    "nombre": "Esmalte en Gel Escarcha 212",
+    "referencia": "212",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Escarcha",
+    "descripcion": "",
+    "imagen": "img/color/B212.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D92734",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B212.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 212.mp4"
+      }
+    ]
+  },
+  {
     "id": "p294",
     "nombre": "Esmalte en Gel Aurora 294",
     "referencia": "294",
@@ -4543,6 +4879,58 @@
     "best_seller": false,
     "color_blob": "",
     "tono": "#B3ABA1"
+  },
+  {
+    "id": "p215",
+    "nombre": "Esmalte en Gel Efectos 215",
+    "referencia": "215",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Aurora",
+    "descripcion": "",
+    "imagen": "img/color/B215.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#DCD8E0",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B215.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 215.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p216",
+    "nombre": "Esmalte en Gel Efectos 216",
+    "referencia": "216",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Aurora",
+    "descripcion": "",
+    "imagen": "img/color/B216.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#CDB6D6",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B216.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 216.mp4"
+      }
+    ]
   },
   {
     "id": "p323",
@@ -5597,6 +5985,108 @@
     ]
   },
   {
+    "id": "p367",
+    "nombre": "Esmalte en Gel 367",
+    "referencia": "367",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos",
+    "descripcion": "",
+    "imagen": "img/color/B367.webp",
+    "agotado": false,
+    "nuevo": true,
+    "best_seller": false,
+    "color_blob": "",
+    "tono": "#D191AE",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B367.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 367.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p369",
+    "nombre": "Esmalte en Gel 369",
+    "referencia": "369",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos",
+    "descripcion": "",
+    "imagen": "img/color/B369.webp",
+    "agotado": false,
+    "nuevo": true,
+    "best_seller": false,
+    "color_blob": "",
+    "tono": "#B38FB6",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B369.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 369.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p260",
+    "nombre": "Esmalte en Gel Traslúcido 260",
+    "referencia": "260",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos",
+    "descripcion": "",
+    "imagen": "img/color/B260.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D4B395",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B260.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 260.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p262",
+    "nombre": "Esmalte en Gel Traslúcido 262",
+    "referencia": "262",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Traslúcidos",
+    "descripcion": "",
+    "imagen": "img/color/B262.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#D49884",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B262.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 262.mp4"
+      }
+    ]
+  },
+  {
     "id": "p360",
     "nombre": "Esmalte en Gel Rojo 360",
     "referencia": "360",
@@ -6351,6 +6841,31 @@
     "preventa": true,
     "color_blob": "",
     "tono": "#90817B"
+  },
+  {
+    "id": "p374",
+    "nombre": "Cat Eye 374",
+    "referencia": "374",
+    "precio": 31000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Cat Eye",
+    "descripcion": "",
+    "imagen": "img/color/B374.webp",
+    "agotado": false,
+    "nuevo": true,
+    "best_seller": false,
+    "color_blob": "",
+    "tono": "#B23A44",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B374.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 374.mp4"
+      }
+    ]
   },
   {
     "id": "pustm6",
