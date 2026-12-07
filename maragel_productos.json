@@ -1361,6 +1361,58 @@
     ]
   },
   {
+    "id": "p364",
+    "nombre": "Esmalte en Gel 364",
+    "referencia": "364",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Amarillos y Naranjas",
+    "descripcion": "",
+    "imagen": "img/color/B364.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#D29A55",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B364.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 364.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p365",
+    "nombre": "Esmalte en Gel 365",
+    "referencia": "365",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Amarillos y Naranjas",
+    "descripcion": "",
+    "imagen": "img/color/B365.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#A44A2E",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B365.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 365.mp4"
+      }
+    ]
+  },
+  {
     "id": "p242",
     "nombre": "Esmalte en Gel Verde 242",
     "referencia": "242",
@@ -3868,6 +3920,32 @@
     ]
   },
   {
+    "id": "p363",
+    "nombre": "Esmalte en Gel 363",
+    "referencia": "363",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Nudes",
+    "descripcion": "",
+    "imagen": "img/color/B363.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#7A3510",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B363.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 363.mp4"
+      }
+    ]
+  },
+  {
     "id": "p023",
     "nombre": "Esmalte en Gel Nude Gris 023",
     "referencia": "023",
@@ -6298,6 +6376,58 @@
     ]
   },
   {
+    "id": "p366",
+    "nombre": "Esmalte en Gel 366",
+    "referencia": "366",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Rojos",
+    "descripcion": "",
+    "imagen": "img/color/B366.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#8A0610",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B366.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 366.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p372",
+    "nombre": "Esmalte en Gel 372",
+    "referencia": "372",
+    "precio": 21000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Rojos",
+    "descripcion": "",
+    "imagen": "img/color/B372.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#5E0A12",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B372.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 372.mp4"
+      }
+    ]
+  },
+  {
     "id": "p300",
     "nombre": "Cat Eye 300",
     "referencia": "300",
@@ -6864,6 +6994,84 @@
       {
         "tipo": "video",
         "src": "img/video/Ref 374.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p375",
+    "nombre": "Cat Eye 375",
+    "referencia": "375",
+    "precio": 31000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Cat Eye",
+    "descripcion": "",
+    "imagen": "img/color/B375.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#887C5A",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B375.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 375.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p377",
+    "nombre": "Cat Eye 377",
+    "referencia": "377",
+    "precio": 31000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Cat Eye",
+    "descripcion": "",
+    "imagen": "img/color/B377.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#8F765B",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B377.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 377.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p378",
+    "nombre": "Cat Eye 378",
+    "referencia": "378",
+    "precio": 31000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Cat Eye",
+    "descripcion": "",
+    "imagen": "img/color/B378.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "preventa": true,
+    "color_blob": "",
+    "tono": "#AF9C7F",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B378.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 378.mp4"
       }
     ]
   },
