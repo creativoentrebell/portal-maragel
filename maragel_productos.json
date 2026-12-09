@@ -5083,7 +5083,17 @@
     "nuevo": false,
     "best_seller": false,
     "color_blob": "",
-    "tono": "#866150"
+    "tono": "#866150",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B325.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 325.mp4"
+      }
+    ]
   },
   {
     "id": "p328",
@@ -5158,7 +5168,17 @@
     "nuevo": false,
     "best_seller": false,
     "color_blob": "",
-    "tono": "#626A51"
+    "tono": "#626A51",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B330.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 330.mp4"
+      }
+    ]
   },
   {
     "id": "p331",
@@ -5188,7 +5208,17 @@
     "nuevo": false,
     "best_seller": false,
     "color_blob": "",
-    "tono": "#B8A98A"
+    "tono": "#B8A98A",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B335.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 335.mp4"
+      }
+    ]
   },
   {
     "id": "p338",
@@ -5278,7 +5308,17 @@
     "nuevo": false,
     "best_seller": false,
     "color_blob": "",
-    "tono": "#B0A394"
+    "tono": "#B0A394",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B337.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 337.mp4"
+      }
+    ]
   },
   {
     "id": "p340",
@@ -6830,7 +6870,7 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
     "tono": "#97958D",
     "galeria": [
@@ -6841,6 +6881,10 @@
       {
         "tipo": "foto",
         "src": "img/color/353.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 353.mp4"
       }
     ]
   },
@@ -6904,9 +6948,19 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
-    "tono": "#AD9C92"
+    "tono": "#AD9C92",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B354.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 354.mp4"
+      }
+    ]
   },
   {
     "id": "p355",
@@ -6920,9 +6974,19 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
-    "tono": "#9F9698"
+    "tono": "#9F9698",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B355.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 355.mp4"
+      }
+    ]
   },
   {
     "id": "p356",
@@ -6936,9 +7000,19 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
-    "tono": "#9B8292"
+    "tono": "#9B8292",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B356.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 356.mp4"
+      }
+    ]
   },
   {
     "id": "p357",
@@ -6952,9 +7026,19 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
-    "tono": "#BB898A"
+    "tono": "#BB898A",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B357.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 357.mp4"
+      }
+    ]
   },
   {
     "id": "p358",
@@ -6968,9 +7052,19 @@
     "agotado": false,
     "nuevo": false,
     "best_seller": false,
-    "preventa": true,
+    "restock": true,
     "color_blob": "",
-    "tono": "#90817B"
+    "tono": "#90817B",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B358.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 358.mp4"
+      }
+    ]
   },
   {
     "id": "p374",
@@ -7072,6 +7166,32 @@
       {
         "tipo": "video",
         "src": "img/video/Ref 378.mp4"
+      }
+    ]
+  },
+  {
+    "id": "p315",
+    "nombre": "Cat Eye 315",
+    "referencia": "315",
+    "precio": 31000,
+    "categoria": "Esmaltes en Gel",
+    "subcategoria": "Cat Eye",
+    "descripcion": "",
+    "imagen": "img/color/B315.webp",
+    "agotado": false,
+    "nuevo": false,
+    "best_seller": false,
+    "restock": true,
+    "color_blob": "",
+    "tono": "#8C1C2C",
+    "galeria": [
+      {
+        "tipo": "foto",
+        "src": "img/color/B315.webp"
+      },
+      {
+        "tipo": "video",
+        "src": "img/video/Ref 315.mp4"
       }
     ]
   },
