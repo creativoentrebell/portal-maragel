@@ -1730,6 +1730,53 @@
     .du-hero-title em { font-weight: 400; font-style: italic; }
     .du-hero p { position: relative; font-size: 0.84rem; color: #3D5A70; line-height: 1.55; max-width: 460px; }
     @media (max-width: 960px) { .du-hero { padding: 20px 18px; border-radius: 14px; } .du-hero-title { font-size: 1.55rem; } .du-hero-mark { font-size: 4.6rem; right: 10px; bottom: -20px; } }
+    /* ── ZOOM DE FOTO EN EL DETALLE (igual que en el catálogo DU) ── */
+    .gallery { cursor: zoom-in; }
+    .gallery.no-zoom { cursor: default; }
+    .zoom-hint {
+      position: absolute; left: 12px; bottom: 12px; z-index: 5;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(56,56,56,0.78); color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.03em;
+      padding: 6px 11px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+      opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease;
+    }
+    .zoom-hint.visible { opacity: 1; transform: none; }
+    .zoom-hint svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .zoom-hint .zh-touch { display: none; }
+    @media (hover: none) { .zoom-hint .zh-click { display: none; } .zoom-hint .zh-touch { display: inline; } }
+    .gal-zoom-btn {
+      position: absolute; right: 12px; bottom: 12px; z-index: 5; width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.92); color: var(--text);
+      display: flex; align-items: center; justify-content: center; cursor: zoom-in; pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10); transition: transform .15s, background .15s;
+    }
+    .gal-zoom-btn svg { width: 16px; height: 16px; }
+    .gallery:hover .gal-zoom-btn { transform: scale(1.08); background: #fff; }
+    .gallery.no-zoom .gal-zoom-btn, .gallery.no-zoom .zoom-hint { display: none; }
+    @media (max-width: 640px) { .gal-zoom-btn { width: 32px; height: 32px; right: 8px; bottom: 8px; } .zoom-hint { left: 8px; bottom: 8px; } }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; cursor: zoom-out;
+    }
+    .lightbox.visible { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 6px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      transform: scale(0.94); transition: transform 0.22s; cursor: default;
+    }
+    .lightbox.visible img { transform: scale(1); }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 22px;
+      background: rgba(56,56,56,0.08); border: none; color: var(--text);
+      font-size: 20px; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0.75; transition: opacity 0.15s, background 0.15s;
+    }
+    .lightbox-close:hover { opacity: 1; background: rgba(56,56,56,0.16); }
   </style>
 </head>
 <body>
@@ -1934,12 +1981,23 @@
       <div class="gallery-dots" id="gal-dots"></div>
       <button class="gal-btn gal-prev" id="gal-prev">‹</button>
       <button class="gal-btn gal-next" id="gal-next">›</button>
+      <span class="zoom-hint" id="zoomHint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <span class="zh-click">Haz clic para ampliar</span><span class="zh-touch">Toca para ampliar</span>
+      </span>
+      <span class="gal-zoom-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
     </div>
     <div class="gal-thumbs" id="gal-thumbs"></div>
     </div>
     <div class="modal-info" id="modal-info"></div>
     <div class="modal-rel" id="modal-rel"></div>
   </div>
+</div>
+
+<!-- ── LIGHTBOX (zoom de foto) ───────────────── -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">×</button>
+  <img id="lightboxImg" src="" alt=""/>
 </div>
 
 <!-- ── CARRITO: DRAWER ────────────────────────── -->
@@ -2872,6 +2930,7 @@ window.addEventListener('popstate', () => {
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if (document.getElementById('lightbox').classList.contains('visible')) { closeLightbox(); return; }
   if (modalIsOpen) closeModal();
   else if (cwOpen) { const pn = document.getElementById('cw-panel'); if (window.innerWidth <= 960 && pn.classList.contains('open')) cwCloseSheet(); else closeWheel(); }
   else if (fpOpen) closeFilters();
@@ -2916,6 +2975,8 @@ function closeModal(fromHistory) {
   document.getElementById('modal-overlay').classList.remove('open');
   document.body.style.overflow = '';
   modalIsOpen = false;
+  closeLightbox();
+  clearTimeout(window._zoomHintTimer); clearTimeout(window._zoomHintTimer2);
   renderRecent();
 }
 
@@ -2945,7 +3006,7 @@ function buildGallery() {
     }
     return `<div class="gallery-item">
       <img src="${item.src}" alt="Foto ${idx+1}"
-           onerror="this.src='${ph}';this.classList.add('is-ph')">
+           onerror="this.src='${ph}';this.classList.add('is-ph');updateZoomUI()">
     </div>`;
   }).join('');
 
@@ -2973,7 +3034,34 @@ function buildGallery() {
   }
 
   updateGallery();
+  const hint = document.getElementById('zoomHint');
+  hint.classList.remove('visible');
+  clearTimeout(window._zoomHintTimer); clearTimeout(window._zoomHintTimer2);
+  window._zoomHintTimer  = setTimeout(() => hint.classList.add('visible'), 250);
+  window._zoomHintTimer2 = setTimeout(() => hint.classList.remove('visible'), 4500);
 }
+
+/* ── ZOOM DE FOTO (igual que en DU) ── */
+function zoomableImg() {
+  const cur = gItems[gi]; if (!cur || cur.tipo === 'video') return null;
+  const it = document.getElementById('gal-track').children[gi];
+  const img = it && it.querySelector('img');
+  return img && !img.classList.contains('is-ph') ? img : null;
+}
+function updateZoomUI() {
+  document.getElementById('gallery').classList.toggle('no-zoom', !zoomableImg());
+}
+function openLightbox(src, alt) {
+  const img = document.getElementById('lightboxImg');
+  img.src = src; img.alt = alt || '';
+  document.getElementById('lightbox').classList.add('visible');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('visible'); }
+document.getElementById('gallery').addEventListener('click', e => {
+  if (e.target.closest('.gal-btn')) return;
+  const img = zoomableImg(); if (!img) return;
+  openLightbox(img.src, gProd ? gProd.nombre : '');
+});
 
 function updateGallery() {
   document.getElementById('gal-track').style.transform = `translateX(-${gi*100}%)`;
@@ -2981,6 +3069,7 @@ function updateGallery() {
   document.querySelectorAll('.gal-thumb').forEach((t,i) => t.classList.toggle('active',i===gi));
   document.getElementById('gal-prev').disabled = gi===0;
   document.getElementById('gal-next').disabled = gi===gItems.length-1;
+  updateZoomUI();
 
   const tag = document.getElementById('gal-tag');
   if (gItems.length<=1) { tag.classList.add('hidden'); return; }
